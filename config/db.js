@@ -35,6 +35,12 @@ const getMissingDbEnvVars = () => {
 
 const getCaCertificate = () => {
   const configuredPath = String(process.env.DB_SSL_CA_PATH || '').trim();
+
+  // DB_SSL_CA_PATH=system -> trust Node's built-in public CAs (TiDB Cloud and other
+  // hosts with publicly signed certificates). TLS is still required and verified.
+  if (configuredPath.toLowerCase() === 'system') {
+    return undefined;
+  }
   const caPath = configuredPath
     ? path.resolve(__dirname, '..', configuredPath)
     : DEFAULT_CA_PATH;
@@ -72,10 +78,12 @@ const buildMysqlConfig = () => {
     connectTimeout,
     enableKeepAlive: true,
     keepAliveInitialDelay: 0,
-    ssl: {
-      ca: getCaCertificate(),
-      rejectUnauthorized: true,
-    },
+    ssl: (() => {
+      const ca = getCaCertificate();
+      return ca
+        ? { ca, rejectUnauthorized: true, minVersion: 'TLSv1.2' }
+        : { rejectUnauthorized: true, minVersion: 'TLSv1.2' };
+    })(),
   };
 };
 

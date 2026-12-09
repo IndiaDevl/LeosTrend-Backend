@@ -4,3 +4,4 @@ node_modules/
 password.txt
 uploads/_optimized/
 loadtest-results/
+.env.*
