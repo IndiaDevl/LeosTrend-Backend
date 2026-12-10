@@ -16,8 +16,25 @@
     <meta name="google-site-verification" content="google6fdc5e50f86c4111" />
     <title>LeosTrend T-Shirts - Sacred Designs, Modern Wear</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <script type="module" crossorigin src="/assets/index-DMTrcECb.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CNvCCYXd.css">
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+    <script>
+      // Home page only: start downloading the first hero image before the app
+      // bundle runs (it is the Largest Contentful Paint element). The URLs must
+      // match HeroSlider.jsx (SLIDES[0], f_auto,q_auto,dpr_1,c_limit,w_*,h_1000).
+      if (location.pathname === "/") {
+        var hero = "https://res.cloudinary.com/dzb32pohu/image/upload/%T/v1796897060/leostrend/site/hero-1.png";
+        var set = [480, 768, 1080, 1440, 1920].map(function (w) {
+          return hero.replace("%T", "f_auto,q_auto,dpr_1,c_limit,w_" + w + ",h_1000") + " " + w + "w";
+        }).join(", ");
+        var l = document.createElement("link");
+        l.rel = "preload"; l.as = "image"; l.setAttribute("imagesrcset", set);
+        l.setAttribute("imagesizes", "100vw"); l.setAttribute("fetchpriority", "high");
+        document.head.appendChild(l);
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-CII-LIii.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D1HLPhAr.css">
   </head>
   <body>
     <div id="root"></div>
