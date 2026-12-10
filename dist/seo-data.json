@@ -1,8 +1,8 @@
 {
   "SITE_URL": "https://leostrend.com",
   "BRAND_NAME": "LeosTrend",
-  "DEFAULT_TITLE": "LeosTrend | Oversized T-Shirts & Sweatshirts – Premium Streetwear",
-  "DEFAULT_DESCRIPTION": "Shop LeosTrend premium streetwear: oversized t-shirts and sweatshirts with bold graphic designs. Free shipping on single-item orders, secure Razorpay checkout and dispatch in 24–48 hours.",
+  "DEFAULT_TITLE": "Oversized T-Shirts & Sweatshirts in India | LeosTrend",
+  "DEFAULT_DESCRIPTION": "Shop LeosTrend oversized t-shirts in 100% cotton and graphic cotton-fleece sweatshirts. Sizes S–XL, dispatched in 24–48 hours across India.",
   "DEFAULT_OG_IMAGE": "https://res.cloudinary.com/dzb32pohu/image/upload/f_jpg,q_auto,c_fill,g_auto,w_1200,h_630/v1796897060/leostrend/site/hero-1.png",
   "LOGO_URL": "https://leostrend.com/icons/logo-600.png",
   "COLLECTIONS": [
@@ -10,25 +10,92 @@
       "slug": "all",
       "category": "all",
       "label": "All products",
-      "title": "Shop All Streetwear – Oversized Tees & Sweatshirts | LeosTrend",
-      "description": "Browse every LeosTrend piece: oversized t-shirts and sweatshirts with bold graphic prints. Filter by size and price; free shipping on single-item orders.",
-      "intro": "Every LeosTrend piece in one place: oversized tees and sweatshirts, newest drops first."
+      "title": "Shop Oversized Tees & Graphic Sweatshirts | LeosTrend",
+      "description": "Browse every LeosTrend piece: 100% cotton oversized t-shirts and cotton-fleece graphic sweatshirts in sizes S–XL. Filter by size and price.",
+      "intro": "Every LeosTrend piece in one place: oversized tees and sweatshirts, newest drops first.",
+      "body": [
+        "LeosTrend makes two kinds of everyday streetwear: oversized t-shirts in 100% cotton, and relaxed-fit sweatshirts in cotton fleece with a soft brushed interior. Both come in sizes S to XL and carry bold graphic prints, from slogans to motorsport-inspired artwork. New designs are added with each drop.",
+        "Use the filters to narrow the list by size, price or stock, or sort by newest to see the latest drop first. Every product page has a size guide with chest measurements, so you can check the fit before you order.",
+        "Checkout is handled by Razorpay with UPI, cards and wallets, and orders leave us within 24–48 hours."
+      ],
+      "faq": [
+        {
+          "q": "How much is shipping and how fast is dispatch?",
+          "a": "Shipping is free when you order 1 item; 2 or more items have a flat ₹50 delivery charge. Orders are dispatched within 24–48 hours, and delivery time after that depends on your PIN code."
+        },
+        {
+          "q": "Which payment methods can I use?",
+          "a": "Checkout is handled securely by Razorpay. You can pay with UPI, debit or credit card, or a wallet. Cash on delivery is not available at the moment."
+        },
+        {
+          "q": "Can I return or exchange a product?",
+          "a": "All sales are final. If your order arrives damaged or defective, contact us and we will replace it."
+        }
+      ]
     },
     {
       "slug": "oversized-t-shirts",
       "category": "oversized",
       "label": "Oversized T-Shirts",
-      "title": "Oversized T-Shirts for Men & Women | LeosTrend",
-      "description": "Shop LeosTrend oversized t-shirts: dropped shoulders, relaxed fit and bold graphic prints. Sizes S–XL, free shipping on single-item orders.",
-      "intro": "Roomy oversized tees with dropped shoulders and bold graphic prints. For a closer fit, choose one size down."
+      "title": "Oversized T-Shirts in 100% Cotton | LeosTrend",
+      "description": "Shop LeosTrend oversized t-shirts: 100% cotton, dropped shoulders and a relaxed streetwear fit with bold graphic prints. Sizes S–XL.",
+      "intro": "Roomy oversized tees with dropped shoulders and bold graphic prints. For a closer fit, choose one size down.",
+      "body": [
+        "LeosTrend oversized t-shirts are cut roomy on purpose: dropped shoulders and a wider body give the relaxed streetwear shape that oversized tees are known for. Every tee is made from heavy 100% cotton, so it drapes loosely instead of clinging.",
+        "Fit: order your usual size for the intended oversized look, or go one size down if you prefer a closer fit. Sizes run from S to XL, and the size guide on each product page lists the chest measurement for every size.",
+        "Styling: an oversized tee works with straight or wide-leg jeans, cargos or joggers and clean sneakers. For a neater line, tuck just the front hem into your waistband, or layer an open shirt or jacket over the top.",
+        "Care: machine wash cold with the tee turned inside out, and don't iron directly on the print. That keeps the graphic looking sharp for longer."
+      ],
+      "faq": [
+        {
+          "q": "What size oversized t-shirt should I order?",
+          "a": "Order your usual size for the relaxed oversized fit. If you prefer a closer fit, choose one size down. The size guide on each product page lists the chest measurement for every size from S to XL."
+        },
+        {
+          "q": "What fabric are the oversized tees made from?",
+          "a": "They are made from heavy 100% cotton."
+        },
+        {
+          "q": "How do I wash an oversized graphic tee?",
+          "a": "Machine wash cold with the tee inside out, and don't iron directly on the print."
+        },
+        {
+          "q": "How much is shipping and how fast is dispatch?",
+          "a": "Shipping is free when you order 1 item; 2 or more items have a flat ₹50 delivery charge. Orders are dispatched within 24–48 hours, and delivery time after that depends on your PIN code."
+        }
+      ]
     },
     {
       "slug": "sweatshirts",
       "category": "sweatshirts",
       "label": "Sweatshirts",
-      "title": "Graphic Sweatshirts | LeosTrend",
-      "description": "Shop LeosTrend graphic sweatshirts with bold motorsport and street-inspired prints. Secure checkout and dispatch within 24–48 hours.",
-      "intro": "Crew-neck sweatshirts with bold street and motorsport-inspired graphics."
+      "title": "Graphic Sweatshirts in Cotton Fleece | LeosTrend",
+      "description": "Shop LeosTrend graphic sweatshirts: cotton fleece with a soft brushed interior, relaxed fit and bold motorsport and street prints. Sizes S–XL.",
+      "intro": "Crew-neck sweatshirts with bold street and motorsport-inspired graphics.",
+      "body": [
+        "LeosTrend sweatshirts are made from heavyweight cotton fleece with a soft brushed interior, so they feel warm and comfortable from the first wear. The cut is relaxed rather than oversized: roomy through the body without swamping you.",
+        "Fit: choose your usual size for the relaxed fit, or size up if you want more room to layer a tee or hoodie underneath. Sizes run from S to XL; check the size guide on each product page for chest measurements.",
+        "Styling: wear one on its own with jeans or cargos, over a plain tee with the hem showing, or under an open jacket when it gets colder. The bold front prints do the talking, so keep the rest of the outfit simple.",
+        "Care: machine wash cold with the sweatshirt turned inside out, and don't iron directly on the print."
+      ],
+      "faq": [
+        {
+          "q": "How do LeosTrend sweatshirts fit?",
+          "a": "They have a relaxed fit. Order your usual size, or size up if you want extra room for layering. The size guide on each product page lists chest measurements for S to XL."
+        },
+        {
+          "q": "What fabric are the sweatshirts made from?",
+          "a": "Heavyweight cotton fleece with a soft brushed interior."
+        },
+        {
+          "q": "How should I wash my sweatshirt?",
+          "a": "Machine wash cold with the sweatshirt inside out, and don't iron directly on the print."
+        },
+        {
+          "q": "How much is shipping and how fast is dispatch?",
+          "a": "Shipping is free when you order 1 item; 2 or more items have a flat ₹50 delivery charge. Orders are dispatched within 24–48 hours, and delivery time after that depends on your PIN code."
+        }
+      ]
     },
     {
       "slug": "hoodies",
@@ -62,10 +129,10 @@
   },
   "STATIC_PAGES": {
     "/about": {
-      "title": "About LeosTrend – Premium Indian Streetwear Brand",
-      "description": "LeosTrend blends spirituality with contemporary streetwear: premium oversized tees and sweatshirts rooted in Indian culture and minimal design.",
-      "h1": "About LeosTrend",
-      "text": "LeosTrend blends spirituality with contemporary streetwear. We build premium pieces rooted in Indian culture, minimal design and careful craftsmanship."
+      "title": "Our Story – Indian Streetwear Label | LeosTrend",
+      "description": "The story behind LeosTrend: an Indian streetwear label making 100% cotton oversized tees and cotton-fleece sweatshirts with bold graphic prints.",
+      "h1": "Our story",
+      "text": "LeosTrend blends spirituality with contemporary streetwear. We make oversized t-shirts in 100% cotton and relaxed cotton-fleece sweatshirts with bold graphic prints, and every order is packed and dispatched by our own team within 24–48 hours."
     },
     "/contact": {
       "title": "Contact LeosTrend – Orders, Sizing & Support",
@@ -131,5 +198,89 @@
       "q": "How can I check my order?",
       "a": "Open the Orders page and enter the order code from your confirmation (it looks like LT-12345678) to see its status."
     }
-  ]
+  ],
+  "BLOG_POSTS": [
+    {
+      "slug": "how-to-style-oversized-t-shirts",
+      "title": "How to Style Oversized T-Shirts",
+      "description": "Simple ways to wear an oversized t-shirt: what to pair it with, how to tuck it and how to pick the right size.",
+      "draft": true,
+      "date": null,
+      "sections": [
+        {
+          "heading": "Start with the right size",
+          "paragraphs": [
+            "An oversized tee is meant to look relaxed, not borrowed. Order your usual size for the intended loose fit, or one size down if you want it a little closer to the body. Check the chest measurement in the size guide before you order."
+          ]
+        },
+        {
+          "heading": "Balance the volume",
+          "paragraphs": [
+            "A roomy top looks best with a bottom that has some shape of its own: straight or wide-leg jeans, cargos or tapered joggers. Very skinny jeans can make the tee look bigger than it is."
+          ]
+        },
+        {
+          "heading": "Try a front tuck",
+          "paragraphs": [
+            "Tucking just the front of the hem into your waistband shows the line of your trousers and keeps the outfit from looking shapeless, while the back stays loose."
+          ]
+        },
+        {
+          "heading": "Layer it",
+          "paragraphs": [
+            "Wear an open overshirt or a light jacket over the top when it gets cooler. Let the graphic be the focus and keep the layers plain."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "meaning-behind-our-spiritual-designs",
+      "title": "The Meaning Behind Our Spiritual Designs",
+      "description": "The ideas and symbols behind LeosTrend's spiritual-modern streetwear designs.",
+      "draft": true,
+      "date": null,
+      "sections": [
+        {
+          "heading": "Draft: to be written by the LeosTrend team",
+          "paragraphs": [
+            "This post should explain, in your own words, which symbols and ideas inspire the spiritual designs, what each one means to you, and how you turn them into a streetwear print.",
+            "Suggested outline: why spirituality is part of the brand; two or three designs and the story behind each; how you keep the designs respectful; where to find them in the shop."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "oversized-vs-regular-fit-size-guide",
+      "title": "Oversized vs Regular Fit: A Size Guide",
+      "description": "What makes an oversized t-shirt different from a regular fit, and how to choose your size.",
+      "draft": true,
+      "date": null,
+      "sections": [
+        {
+          "heading": "What is the difference?",
+          "paragraphs": [
+            "A regular-fit tee follows the shape of your body, with the shoulder seam sitting on your shoulder. An oversized tee is cut wider through the body, and the shoulder seam drops below the shoulder, which gives the relaxed streetwear shape."
+          ]
+        },
+        {
+          "heading": "How to choose your size",
+          "paragraphs": [
+            "For the intended oversized look, order the size you normally wear. If you want something closer to a regular fit, go one size down. Compare the chest measurement in the size guide with a tee you already own and like."
+          ]
+        },
+        {
+          "heading": "Sweatshirts",
+          "paragraphs": [
+            "LeosTrend sweatshirts have a relaxed fit rather than an oversized one. Take your usual size, or size up if you want room to layer underneath."
+          ]
+        }
+      ]
+    }
+  ],
+  "BLOG_PAGE": {
+    "title": "Blog – Style Guides & Stories | LeosTrend",
+    "description": "Style guides, size advice and the stories behind LeosTrend designs.",
+    "h1": "The LeosTrend blog",
+    "intro": "Style guides, size advice and the stories behind our designs."
+  }
 }
