@@ -1,0 +1,135 @@
+{
+  "SITE_URL": "https://leostrend.com",
+  "BRAND_NAME": "LeosTrend",
+  "DEFAULT_TITLE": "LeosTrend | Oversized T-Shirts & Sweatshirts – Premium Streetwear",
+  "DEFAULT_DESCRIPTION": "Shop LeosTrend premium streetwear: oversized t-shirts and sweatshirts with bold graphic designs. Free shipping on single-item orders, secure Razorpay checkout and dispatch in 24–48 hours.",
+  "DEFAULT_OG_IMAGE": "https://res.cloudinary.com/dzb32pohu/image/upload/f_jpg,q_auto,c_fill,g_auto,w_1200,h_630/v1796897060/leostrend/site/hero-1.png",
+  "LOGO_URL": "https://leostrend.com/icons/logo-600.png",
+  "COLLECTIONS": [
+    {
+      "slug": "all",
+      "category": "all",
+      "label": "All products",
+      "title": "Shop All Streetwear – Oversized Tees & Sweatshirts | LeosTrend",
+      "description": "Browse every LeosTrend piece: oversized t-shirts and sweatshirts with bold graphic prints. Filter by size and price; free shipping on single-item orders.",
+      "intro": "Every LeosTrend piece in one place: oversized tees and sweatshirts, newest drops first."
+    },
+    {
+      "slug": "oversized-t-shirts",
+      "category": "oversized",
+      "label": "Oversized T-Shirts",
+      "title": "Oversized T-Shirts for Men & Women | LeosTrend",
+      "description": "Shop LeosTrend oversized t-shirts: dropped shoulders, relaxed fit and bold graphic prints. Sizes S–XL, free shipping on single-item orders.",
+      "intro": "Roomy oversized tees with dropped shoulders and bold graphic prints. For a closer fit, choose one size down."
+    },
+    {
+      "slug": "sweatshirts",
+      "category": "sweatshirts",
+      "label": "Sweatshirts",
+      "title": "Graphic Sweatshirts | LeosTrend",
+      "description": "Shop LeosTrend graphic sweatshirts with bold motorsport and street-inspired prints. Secure checkout and dispatch within 24–48 hours.",
+      "intro": "Crew-neck sweatshirts with bold street and motorsport-inspired graphics."
+    },
+    {
+      "slug": "hoodies",
+      "category": "hoodies",
+      "label": "Hoodies",
+      "title": "Hoodies | LeosTrend",
+      "description": "LeosTrend hoodies: premium streetwear layers. New styles are added with each drop.",
+      "intro": "Premium hoodies from LeosTrend."
+    },
+    {
+      "slug": "raw-edge-sweatshirts",
+      "category": "zip",
+      "label": "Raw Edge Sweatshirts",
+      "title": "Raw Edge Sweatshirts | LeosTrend",
+      "description": "LeosTrend raw edge sweatshirts: relaxed streetwear layers with an unfinished-hem look.",
+      "intro": "Raw edge sweatshirts from LeosTrend."
+    }
+  ],
+  "LEGACY_COLLECTION_KEYS": {
+    "": "all",
+    "all": "all",
+    "collection": "all",
+    "oversized": "oversized-t-shirts",
+    "street": "oversized-t-shirts",
+    "graphic": "oversized-t-shirts",
+    "sweatshirts": "sweatshirts",
+    "hoodies": "hoodies",
+    "minimal": "hoodies",
+    "zip": "raw-edge-sweatshirts",
+    "raw-edge-sweatshirts": "raw-edge-sweatshirts"
+  },
+  "STATIC_PAGES": {
+    "/about": {
+      "title": "About LeosTrend – Premium Indian Streetwear Brand",
+      "description": "LeosTrend blends spirituality with contemporary streetwear: premium oversized tees and sweatshirts rooted in Indian culture and minimal design.",
+      "h1": "About LeosTrend",
+      "text": "LeosTrend blends spirituality with contemporary streetwear. We build premium pieces rooted in Indian culture, minimal design and careful craftsmanship."
+    },
+    "/contact": {
+      "title": "Contact LeosTrend – Orders, Sizing & Support",
+      "description": "Need help with sizing, an order or a damaged item? Contact the LeosTrend team by email or phone.",
+      "h1": "Contact LeosTrend",
+      "text": "Need help with sizing, orders or custom requests? Reach out and our team will get back to you."
+    },
+    "/orders": {
+      "title": "Track Your Order | LeosTrend",
+      "description": "Enter your LeosTrend order code to check its status.",
+      "h1": "Track your order",
+      "text": "Enter the order code from your confirmation to see its status."
+    }
+  },
+  "PRIVATE_PAGES": [
+    {
+      "prefix": "/cart",
+      "title": "Your Cart | LeosTrend"
+    },
+    {
+      "prefix": "/checkout",
+      "title": "Checkout | LeosTrend"
+    },
+    {
+      "prefix": "/wishlist",
+      "title": "Your Wishlist | LeosTrend"
+    },
+    {
+      "prefix": "/order-success",
+      "title": "Order Confirmed | LeosTrend"
+    },
+    {
+      "prefix": "/orders/",
+      "title": "Order Details | LeosTrend"
+    },
+    {
+      "prefix": "/admin",
+      "title": "Admin | LeosTrend"
+    }
+  ],
+  "HOME_FAQ": [
+    {
+      "q": "How much is shipping?",
+      "a": "Shipping is free when you order 1 item. For 2 or more items there is a flat ₹50 delivery charge. You see the final total before you pay."
+    },
+    {
+      "q": "When will my order be dispatched?",
+      "a": "We dispatch orders within 24–48 hours. Delivery time after that depends on your PIN code."
+    },
+    {
+      "q": "Can I return or exchange a product?",
+      "a": "All sales are final. If your order arrives damaged or defective, contact us and we will replace it."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "Checkout is handled securely by Razorpay. You can pay with UPI, debit or credit card, or a wallet."
+    },
+    {
+      "q": "How do the oversized tees fit?",
+      "a": "They are cut roomy on purpose, with dropped shoulders and a relaxed body. Check the size guide on each product page. For a closer fit, choose one size down."
+    },
+    {
+      "q": "How can I check my order?",
+      "a": "Open the Orders page and enter the order code from your confirmation (it looks like LT-12345678) to see its status."
+    }
+  ]
+}

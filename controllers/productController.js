@@ -1196,6 +1196,26 @@ const findProductById = async (productId) => {
   return rows[0] ? mapRowToProduct(rows[0]) : null;
 };
 
+// Public product URLs are /products/<name-slug>-<first 8 chars of the id>.
+// Accepts a full id, or that 8-character prefix (read-only lookups only).
+const findProductByKey = async (key) => {
+  const normalizedKey = String(key || "").trim();
+  if (!normalizedKey) return null;
+
+  const exact = await findProductById(normalizedKey);
+  if (exact || !/^[0-9a-f]{8}$/i.test(normalizedKey)) return exact;
+
+  const prefix = normalizedKey.toLowerCase();
+  if (!hasDatabaseConnection()) {
+    const products = loadProductsFromFile().map(normalizeStoredProduct);
+    return products.find((product) => String(product._id).toLowerCase().startsWith(prefix)) || null;
+  }
+
+  const pool = getPoolOrThrow();
+  const [rows] = await pool.query(`SELECT * FROM ${PRODUCTS_TABLE} WHERE id LIKE ? ORDER BY created_at DESC LIMIT 1`, [`${prefix}%`]);
+  return rows[0] ? mapRowToProduct(rows[0]) : null;
+};
+
 const updateProductReviewStats = async (productId, reviewStats = {}) => {
   const normalizedId = String(productId || "").trim();
   if (!normalizedId) {
@@ -1369,7 +1389,7 @@ exports.getProducts = asyncHandler(async (req, res) => {
 });
 
 exports.getProductById = asyncHandler(async (req, res) => {
-  const product = await findProductById(req.params.id);
+  const product = await findProductByKey(req.params.id);
 
   if (!product) {
     return res.status(404).json({ message: 'Product not found' });
@@ -1523,6 +1543,8 @@ exports.deleteProduct = asyncHandler(async (req, res) => {
 
 exports.ensureProductStore = ensureProductStore;
 exports.findProductById = findProductById;
+exports.findProductByKey = findProductByKey;
+exports.readProductSummariesFromStore = readProductSummariesFromStore;
 exports.reserveProductStockInFile = reserveProductStockInFile;
 exports.invalidateProductListCache = invalidateProductListCache;
 exports.updateProductReviewStats = updateProductReviewStats;

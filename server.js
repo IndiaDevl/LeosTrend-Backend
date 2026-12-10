@@ -17,7 +17,8 @@ const crypto = require('crypto');
 const { getRazorpayClient, isRazorpayConfigured } = require('./lib/razorpay');
 const { getOptimizedLocalImage, sanitizeRelativeUploadPath } = require('./lib/localImageOptimizer');
 const { connectDB, getDbPool, getMissingDbEnvVars } = require('./config/db');
-const { ensureProductStore, reserveProductStockInFile, invalidateProductListCache } = require('./controllers/productController');
+const { ensureProductStore, reserveProductStockInFile, invalidateProductListCache, readProductSummariesFromStore, findProductByKey } = require('./controllers/productController');
+const { createSeo } = require('./lib/seo');
 const productRoutes = require('./routes/productRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
@@ -96,6 +97,8 @@ const distDir = path.join(__dirname, 'dist');
 const distIndexFile = path.join(distDir, 'index.html');
 const hasFrontendBuild = fs.existsSync(distIndexFile);
 const frontendStaticOptions = {
+  // "/" must reach the SEO handler below, not the raw index.html template.
+  index: false,
   etag: true,
   lastModified: true,
   setHeaders: (res, filePath) => {
@@ -114,6 +117,15 @@ const frontendStaticOptions = {
     res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
   },
 };
+
+// Per-page <head> tags, JSON-LD, HTML snapshot, 301/404 and a live sitemap (lib/seo.js).
+const seo = hasFrontendBuild
+  ? createSeo({ distDir, readProductSummaries: readProductSummariesFromStore, findProductByKey })
+  : null;
+
+if (seo && seo.enabled) {
+  app.get('/sitemap.xml', seo.sitemapHandler);
+}
 
 // Serve static frontend files
 if (hasFrontendBuild) {
@@ -1656,6 +1668,9 @@ app.get('/api/health', async (_req, res) => {
 });
 
 if (hasFrontendBuild) {
+  if (seo && seo.enabled) {
+    app.get(/^\/(?!api(?:\/|$)|uploads(?:\/|$)).*/, seo.handler);
+  }
   app.get(/^\/(?!api(?:\/|$)|uploads(?:\/|$)).*/, (_req, res) => {
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     res.sendFile(distIndexFile);
