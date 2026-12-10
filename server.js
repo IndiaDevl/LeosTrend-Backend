@@ -1711,118 +1711,148 @@ function verifyRazorpaySignature({ razorpayOrderId, razorpayPaymentId, razorpayS
 
 
 
-// const transporter = nodemailer.createTransport({
-//   service: 'gmail',
-//   auth: {
-//     user: process.env.GMAIL_USER || 'leostrendlt@gmail.com', // your Gmail address
-//     pass: process.env.GMAIL_APP_PASSWORD || 'jyen qvux jhga eiau', // your Gmail App Password
-//   },
-// });
-
-// const sendOrderConfirmationEmail = async (order) => {
-//   if (!order?.email) return;
-//   const itemsHtml = (order.items || []).map(item => `
-//     <tr>
-//       <td>${item.name}</td>
-//       <td>${item.size || ''}</td>
-//       <td style="text-align:center">${item.quantity}</td>
-//       <td style="text-align:right">₹${item.price}</td>
-//       <td style="text-align:right">₹${(item.price * item.quantity).toFixed(2)}</td>
-//     </tr>
-//   `).join('');
-//   const html = `
-//     <div style="font-family:sans-serif;max-width:600px;margin:auto;">
-//       <h2 style="color:#222;">Thank you for your order at LeosTrend!</h2>
-//       <p>Hi <b>${order.customer}</b>,<br>Your order <b>${order.orderNumber}</b> has been received and is being processed.</p>
-//       <h3>Order Summary</h3>
-//       <table style="width:100%;border-collapse:collapse;">
-//         <thead>
-//           <tr style="background:#f5f5f5;">
-//             <th align="left">Product</th><th align="left">Size</th><th>Qty</th><th align="right">Unit Price</th><th align="right">Total</th>
-//           </tr>
-//         </thead>
-//         <tbody>${itemsHtml}</tbody>
-//       </table>
-//       <p style="margin-top:16px;"><b>Total:</b> ₹${order.total}</p>
-//       <h3>Delivery Address</h3>
-//       <p>${order.shippingAddress.replace(/\n/g, '<br>')}</p>
-//       <p style="margin-top:24px;">We’ll notify you when your order ships.<br>Thank you for shopping with us!</p>
-//       <hr><small>LeosTrend | leostrendlt@gmail.com</small>
-//     </div>
-//   `;
-//   console.log(`[EMAIL] Preparing to send order confirmation to ${order.email}`);
-//   const mailOptions = {
-//     from: '"LeosTrend" <leostrendlt@gmail.com>',
-//     to: order.email,
-//     subject: `Order Confirmation - ${order.orderNumber}`,
-//     html,
-//   };
-//   try {
-//     await transporter.sendMail(mailOptions);
-//     console.log(`[EMAIL] Order confirmation sent to ${order.email}`);
-//   } catch (err) {
-//     console.error('[EMAIL] Gmail error:', err);
-//   }
-// };
-
-
-//const nodemailer = require('nodemailer');
+// // ---------------------------------------------------------------------------
+// Order emails (Brevo SMTP)
+//   BREVO_SMTP_KEY   SMTP key from Brevo > SMTP & API > SMTP (required)
+//   BREVO_SMTP_USER  SMTP login shown on that page (default below)
+//   ADMIN_NOTIFICATION_EMAIL  where new-order emails go (comma-separated ok)
+// Every paid order sends two emails: a confirmation to the customer and a
+// "new order" email to the shop with the delivery address for shipping.
+// ---------------------------------------------------------------------------
+const BREVO_SMTP_USER = process.env.BREVO_SMTP_USER || 'a9ea58001@smtp-brevo.com';
+const BREVO_SMTP_KEY = String(process.env.BREVO_SMTP_KEY || '').trim();
+const emailConfigured = Boolean(BREVO_SMTP_KEY);
 
 const transporter = nodemailer.createTransport({
   host: 'smtp-relay.brevo.com',
   port: 587,
   secure: false, // true for 465, false for 587
   auth: {
-    user: 'a9ea58001@smtp-brevo.com', // Your Brevo SMTP login (from your screenshot)
-    pass: process.env.BREVO_SMTP_KEY,
+    user: BREVO_SMTP_USER,
+    pass: BREVO_SMTP_KEY,
   },
 });
 
-const sendOrderConfirmationEmail = async (order) => {
-  if (!order?.email) return;
-  const itemsHtml = (order.items || []).map(item => `
-    <tr>
-      <td>${item.name}</td>
-      <td>${item.size || ''}</td>
-      <td style="text-align:center">${item.quantity}</td>
-      <td style="text-align:center">${item.chargedQuantity ?? item.quantity}</td>
-      <td style="text-align:right">₹${item.price}</td>
-      <td style="text-align:right">₹${(item.lineTotal ?? (item.price * (item.chargedQuantity ?? item.quantity))).toFixed(2)}</td>
-    </tr>
-  `).join('');
+// Check the SMTP login once at startup so a bad key shows up in the logs
+// straight away, not only when an order is placed.
+if (emailConfigured) {
+  transporter.verify()
+    .then(() => console.log('[EMAIL] Brevo SMTP login OK. Order emails will be sent.'))
+    .catch((err) => console.error(`[EMAIL] Brevo SMTP login FAILED (${err.responseCode || err.code}): order emails will NOT be sent. Create a new SMTP key in Brevo and set BREVO_SMTP_KEY.`));
+} else {
+  console.warn('[EMAIL] BREVO_SMTP_KEY is not set: order emails are disabled.');
+}
+
+const escapeEmailHtml = (value) => String(value ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+const formatRupees = (value) => `₹${Number(value || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+
+const orderItemsTableHtml = (order) => {
+  const rows = (order.items || []).map((item) => {
+    const quantity = Number(item.quantity) || 1;
+    const charged = item.chargedQuantity ?? quantity;
+    const lineTotal = item.lineTotal ?? (Number(item.price) || 0) * charged;
+    return `
+      <tr>
+        <td style="padding:6px;border-bottom:1px solid #eee">${escapeEmailHtml(item.name)}${item.color ? ` <span style="color:#666">(${escapeEmailHtml(item.color)})</span>` : ''}</td>
+        <td style="padding:6px;border-bottom:1px solid #eee">${escapeEmailHtml(item.size || '')}</td>
+        <td style="padding:6px;border-bottom:1px solid #eee;text-align:center">${quantity}</td>
+        <td style="padding:6px;border-bottom:1px solid #eee;text-align:center">${charged}</td>
+        <td style="padding:6px;border-bottom:1px solid #eee;text-align:right">${formatRupees(item.price)}</td>
+        <td style="padding:6px;border-bottom:1px solid #eee;text-align:right">${formatRupees(lineTotal)}</td>
+      </tr>`;
+  }).join('');
+  return `
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead>
+        <tr style="background:#f5f5f5">
+          <th align="left" style="padding:6px">Product</th><th align="left" style="padding:6px">Size</th>
+          <th style="padding:6px">Qty</th><th style="padding:6px">Charged</th>
+          <th align="right" style="padding:6px">Unit price</th><th align="right" style="padding:6px">Total</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+};
+
+const addressHtml = (order) => escapeEmailHtml(order.shippingAddress || '').replace(/\n/g, '<br>');
+
+const sendCustomerOrderEmail = async (order) => {
+  if (!order?.email) return 'skipped (no customer email)';
   const html = `
     <div style="font-family:sans-serif;max-width:600px;margin:auto;">
       <h2 style="color:#222;">Thank you for your order at LeosTrend!</h2>
-      <p>Hi <b>${order.customer}</b>,<br>Your order <b>${order.orderNumber}</b> has been received and is being processed.</p>
+      <p>Hi <b>${escapeEmailHtml(order.customer)}</b>,<br>Your order <b>${escapeEmailHtml(order.orderNumber)}</b> has been received and is being processed.</p>
       <h3>Order Summary</h3>
-      <table style="width:100%;border-collapse:collapse;">
-        <thead>
-          <tr style="background:#f5f5f5;">
-            <th align="left">Product</th><th align="left">Size</th><th>Qty</th><th>Charged</th><th align="right">Unit Price</th><th align="right">Total</th>
-          </tr>
-        </thead>
-        <tbody>${itemsHtml}</tbody>
-      </table>
-      <p style="margin-top:16px;"><b>Total:</b> ₹${order.total}</p>
+      ${orderItemsTableHtml(order)}
+      <p style="margin-top:16px;"><b>Total:</b> ${formatRupees(order.total)}</p>
       <h3>Delivery Address</h3>
-      <p>${order.shippingAddress.replace(/\n/g, '<br>')}</p>
+      <p>${addressHtml(order)}</p>
       <p style="margin-top:24px;">We’ll notify you when your order ships.<br>Thank you for shopping with us!</p>
-      <hr><small>LeosTrend | lt@leostrend.com</small>
-    </div>
-  `;
-  console.log(`[EMAIL] Preparing to send order confirmation to ${order.email}`);
-  const mailOptions = {
-    from: '"LeosTrend" <lt@leostrend.com>',
+      <hr><small>LeosTrend | lt@leostrend.com | WhatsApp +91 63668 44738</small>
+    </div>`;
+  await transporter.sendMail({
+    from: `"${MAIL_FROM_NAME}" <${MAIL_FROM_EMAIL}>`,
+    replyTo: MAIL_REPLY_TO,
     to: order.email,
     subject: `Order Confirmation - ${order.orderNumber}`,
     html,
-  };
-  try {
-    await transporter.sendMail(mailOptions);
-    console.log(`[EMAIL] Order confirmation sent to ${order.email}`);
-  } catch (err) {
-    console.error('[EMAIL] Brevo SMTP error:', err);
+  });
+  return `sent to ${order.email}`;
+};
+
+// New-order email to the shop: everything needed to pack and ship the order.
+const sendAdminOrderEmail = async (order) => {
+  if (ADMIN_RECIPIENTS.length === 0) return 'skipped (no ADMIN_NOTIFICATION_EMAIL)';
+  const { razorpayPaymentId } = getOrderPaymentReference(order);
+  const placedAt = order.createdAt ? new Date(order.createdAt) : new Date();
+  const phoneDigits = String(order.phone || '').replace(/\D/g, '');
+  const html = `
+    <div style="font-family:sans-serif;max-width:640px;margin:auto;color:#111">
+      <h2 style="margin:0 0 4px">New paid order ${escapeEmailHtml(order.orderNumber)}</h2>
+      <p style="margin:0 0 16px;color:#555">${escapeEmailHtml(placedAt.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }))} IST
+        ${razorpayPaymentId ? ` · Razorpay payment <b>${escapeEmailHtml(razorpayPaymentId)}</b>` : ''}</p>
+
+      <h3 style="margin:16px 0 6px">Ship to</h3>
+      <div style="padding:12px 14px;border:2px solid #111;border-radius:8px;font-size:15px;line-height:1.5">
+        <b>${escapeEmailHtml(order.customer)}</b><br>
+        ${addressHtml(order)}<br>
+        Phone: <a href="tel:${escapeEmailHtml(order.phone)}">${escapeEmailHtml(order.phone)}</a>
+        ${phoneDigits ? ` · <a href="https://wa.me/${phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits}">WhatsApp</a>` : ''}<br>
+        ${order.email ? `Email: <a href="mailto:${escapeEmailHtml(order.email)}">${escapeEmailHtml(order.email)}</a>` : ''}
+      </div>
+
+      <h3 style="margin:20px 0 6px">Items</h3>
+      ${orderItemsTableHtml(order)}
+      <p style="margin-top:14px;font-size:16px"><b>Total paid: ${formatRupees(order.total)}</b></p>
+      <p><a href="https://leostrend.com/admin/orders">Open orders in the admin panel</a></p>
+      <hr><small>Reply to this email to write to the customer.</small>
+    </div>`;
+  await transporter.sendMail({
+    from: `"${MAIL_FROM_NAME} Orders" <${MAIL_FROM_EMAIL}>`,
+    replyTo: order.email || undefined,
+    to: ADMIN_RECIPIENTS.join(', '),
+    subject: `New order ${order.orderNumber} – ${order.customer || 'customer'} – ${formatRupees(order.total)}`,
+    html,
+  });
+  return `sent to ${ADMIN_RECIPIENTS.join(', ')}`;
+};
+
+const sendOrderConfirmationEmail = async (order) => {
+  if (!order) return;
+  if (!emailConfigured) {
+    console.warn(`[EMAIL] Order ${order.orderNumber}: emails not sent (BREVO_SMTP_KEY not set).`);
+    return;
   }
+  const [customer, admin] = await Promise.allSettled([sendCustomerOrderEmail(order), sendAdminOrderEmail(order)]);
+  const describe = (result) => (result.status === 'fulfilled'
+    ? result.value
+    : `FAILED (${result.reason?.responseCode || result.reason?.code || ''} ${String(result.reason?.response || result.reason?.message || '').slice(0, 160)})`);
+  console.log(`[EMAIL] Order ${order.orderNumber}: customer email ${describe(customer)}; shop email ${describe(admin)}`);
 };
 
 const PORT = process.env.PORT || 1000;
