@@ -1636,6 +1636,7 @@ app.get('/api/health', async (_req, res) => {
         orderPersistence: 'fallback-file',
         adminConfigured,
         razorpayConfigured,
+        emailConfigured,
         message: 'MySQL unavailable; running in fallback file-store mode',
       });
     }
@@ -1652,6 +1653,7 @@ app.get('/api/health', async (_req, res) => {
       orderPersistence: 'mysql',
       adminConfigured,
       razorpayConfigured,
+      emailConfigured,
     });
   } catch (error) {
     return res.json({
@@ -1662,6 +1664,7 @@ app.get('/api/health', async (_req, res) => {
       orderPersistence: 'fallback-file',
       adminConfigured: getAdminConfigStatus().configured,
       razorpayConfigured: isRazorpayConfigured(),
+      emailConfigured,
       message: `MySQL unavailable; running in fallback file-store mode (${error.message})`,
     });
   }
