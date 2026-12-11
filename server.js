@@ -1809,8 +1809,14 @@ const sendCustomerOrderEmail = async (order) => {
 };
 
 // New-order email to the shop: everything needed to pack and ship the order.
+// Who receives the "New order" email (comma-separated). Setting
+// ORDER_NOTIFICATION_EMAILS on Render overrides this list.
+const ORDER_NOTIFICATION_RECIPIENTS = parseEmailRecipients(
+  process.env.ORDER_NOTIFICATION_EMAILS || 'n.sukumar056@gmail.com, leostrendlt@gmail.com'
+);
+
 const sendAdminOrderEmail = async (order) => {
-  if (ADMIN_RECIPIENTS.length === 0) return 'skipped (no ADMIN_NOTIFICATION_EMAIL)';
+  if (ORDER_NOTIFICATION_RECIPIENTS.length === 0) return 'skipped (no ORDER_NOTIFICATION_EMAILS)';
   const { razorpayPaymentId } = getOrderPaymentReference(order);
   const placedAt = order.createdAt ? new Date(order.createdAt) : new Date();
   const phoneDigits = String(order.phone || '').replace(/\D/g, '');
@@ -1838,11 +1844,11 @@ const sendAdminOrderEmail = async (order) => {
   await transporter.sendMail({
     from: `"${MAIL_FROM_NAME} Orders" <${MAIL_FROM_EMAIL}>`,
     replyTo: order.email || undefined,
-    to: ADMIN_RECIPIENTS.join(', '),
+    to: ORDER_NOTIFICATION_RECIPIENTS.join(', '),
     subject: `New order ${order.orderNumber} – ${order.customer || 'customer'} – ${formatRupees(order.total)}`,
     html,
   });
-  return `sent to ${ADMIN_RECIPIENTS.join(', ')}`;
+  return `sent to ${ORDER_NOTIFICATION_RECIPIENTS.join(', ')}`;
 };
 
 const sendOrderConfirmationEmail = async (order) => {
