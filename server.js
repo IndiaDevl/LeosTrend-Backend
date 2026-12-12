@@ -179,8 +179,11 @@ const normalizePhone = (value) => {
 };
 
 const getAdminConfigStatus = () => {
+  // The admin password must come from the environment (Render). There is no
+  // built-in default password: without ADMIN_PASSWORD_HASH or ADMIN_PASSWORD the
+  // admin login is switched off.
   const hasCredentials = Boolean(process.env.ADMIN_USERNAME || 'siddartha')
-    && Boolean(process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD_HASH || 'siddu@1234');
+    && Boolean(process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD_HASH);
   const hasTokenConfig = Boolean(process.env.ADMIN_JWT_SECRET || process.env.ADMIN_TOKEN);
 
   return {
@@ -414,12 +417,43 @@ app.get('/api/test', (req, res) => {
   res.json({ success: true, message: 'Backend is running and reachable!' });
 });
 
+// Brute-force protection: at most 8 failed admin logins per IP per 15 minutes.
+const ADMIN_LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const ADMIN_LOGIN_MAX_FAILS = 8;
+const adminLoginFails = new Map(); // ip -> { count, resetAt }
+
+const adminLoginBlocked = (ip) => {
+  const entry = adminLoginFails.get(ip);
+  if (!entry) return false;
+  if (Date.now() > entry.resetAt) {
+    adminLoginFails.delete(ip);
+    return false;
+  }
+  return entry.count >= ADMIN_LOGIN_MAX_FAILS;
+};
+
+const recordAdminLoginFail = (ip) => {
+  const now = Date.now();
+  const entry = adminLoginFails.get(ip);
+  if (!entry || now > entry.resetAt) {
+    adminLoginFails.set(ip, { count: 1, resetAt: now + ADMIN_LOGIN_WINDOW_MS });
+  } else {
+    entry.count += 1;
+  }
+  if (adminLoginFails.size > 5000) adminLoginFails.clear();
+};
+
 // POST: Admin login (real logic)
 app.post('/api/admin/login', (req, res) => {
-  const { username, password, rememberMe = false } = req.body;
+  const { username, password, rememberMe = false } = req.body || {};
+  const clientIp = req.ip || 'unknown';
+
+  if (adminLoginBlocked(clientIp)) {
+    return res.status(429).json({ message: 'Too many failed attempts. Try again in 15 minutes.' });
+  }
 
   const expectedUser = process.env.ADMIN_USERNAME || 'siddartha';
-  const expectedPass = process.env.ADMIN_PASSWORD || 'siddu@1234';
+  const expectedPass = process.env.ADMIN_PASSWORD || '';
   const expectedPassHash = process.env.ADMIN_PASSWORD_HASH;
   const jwtSecret = process.env.ADMIN_JWT_SECRET;
   const fallbackToken = process.env.ADMIN_TOKEN;
@@ -438,6 +472,7 @@ app.post('/api/admin/login', (req, res) => {
   }
 
   if (username !== expectedUser) {
+    recordAdminLoginFail(clientIp);
     return res.status(401).json({ message: 'Invalid admin credentials' });
   }
 
@@ -450,8 +485,11 @@ app.post('/api/admin/login', (req, res) => {
   }
 
   if (!passwordOk) {
+    recordAdminLoginFail(clientIp);
     return res.status(401).json({ message: 'Invalid admin credentials' });
   }
+
+  adminLoginFails.delete(clientIp);
 
   const expiresIn = rememberMe ? '30d' : '12h';
   const expiresAt = Date.now() + (rememberMe ? 30 * 24 * 60 * 60 * 1000 : 12 * 60 * 60 * 1000);
@@ -1718,7 +1756,9 @@ function verifyRazorpaySignature({ razorpayOrderId, razorpayPaymentId, razorpayS
 // Order emails (Brevo SMTP)
 //   BREVO_SMTP_KEY   SMTP key from Brevo > SMTP & API > SMTP (required)
 //   BREVO_SMTP_USER  SMTP login shown on that page (default below)
-//   ADMIN_NOTIFICATION_EMAIL  where new-order emails go (comma-separated ok)
+//   ORDER_NOTIFICATION_EMAILS  where "new order" emails go (comma-separated;
+//                              default: the two shop Gmail addresses below)
+//   ADMIN_NOTIFICATION_EMAIL   only used as the reply-to on customer emails
 // Every paid order sends two emails: a confirmation to the customer and a
 // "new order" email to the shop with the delivery address for shipping.
 // ---------------------------------------------------------------------------
